@@ -42,6 +42,10 @@ export const ui = {
     "brand.mixCta": "Mehr Inspiration auf Instagram",
     "brand.videoHeading": "Neuheiten",
     "brand.videoTitle": "HEART&SOUL Neuheiten Video",
+    "brand.videoConsent":
+      "Dieses Video wird von YouTube (Google) bereitgestellt. Es wird erst geladen, wenn du in den Cookie-Einstellungen zustimmst. Erst dann werden Daten an YouTube übertragen.",
+    "brand.videoConsentCta": "Cookie-Einstellungen öffnen",
+    "brand.videoPrivacyLink": "Mehr in der Datenschutzerklärung",
 
     "collections.eyebrow": "Kollektionen",
     "collections.title": "Kollektionen",
@@ -85,7 +89,7 @@ export const ui = {
 
     "cookie.title": "Wir verwenden Cookies",
     "cookie.text":
-      "Wir nutzen notwendige Cookies, damit diese Website funktioniert. Mit deiner Zustimmung nutzen wir außerdem Google Analytics (über Google Tag Manager), um die Nutzung der Website zu verstehen und zu verbessern. Mehr dazu in unserer",
+      "Wir nutzen notwendige Cookies, damit diese Website funktioniert. Mit deiner Zustimmung nutzen wir außerdem Google Analytics (über Google Tag Manager), um die Nutzung der Website zu verstehen und zu verbessern, und zeigen eingebettete YouTube-Videos an. Mehr dazu in unserer",
     "cookie.privacyLink": "Datenschutzerklärung",
     "cookie.acceptAll": "Alle akzeptieren",
     "cookie.rejectAll": "Nur notwendige",
@@ -156,6 +160,10 @@ export const ui = {
     "brand.mixCta": "More inspiration on Instagram",
     "brand.videoHeading": "What's new",
     "brand.videoTitle": "HEART&SOUL new arrivals video",
+    "brand.videoConsent":
+      "This video is provided by YouTube (Google). It will only load once you agree in the cookie settings. Only then is data transferred to YouTube.",
+    "brand.videoConsentCta": "Open cookie settings",
+    "brand.videoPrivacyLink": "More in our privacy policy",
 
     "collections.eyebrow": "Collections",
     "collections.title": "Collections",
@@ -199,7 +207,7 @@ export const ui = {
 
     "cookie.title": "We use cookies",
     "cookie.text":
-      "We use necessary cookies to make this site work. With your consent, we also use Google Analytics (via Google Tag Manager) to understand and improve how the site is used. Learn more in our",
+      "We use necessary cookies to make this site work. With your consent, we also use Google Analytics (via Google Tag Manager) to understand and improve how the site is used, and display embedded YouTube videos. Learn more in our",
     "cookie.privacyLink": "privacy policy",
     "cookie.acceptAll": "Accept all",
     "cookie.rejectAll": "Necessary only",

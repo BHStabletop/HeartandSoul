@@ -1,37 +1,28 @@
 ---
-import { getLangFromUrl, useTranslations } from "../i18n/ui";
+import { getLangFromUrl, useTranslations, getLocalizedPath } from "../i18n/ui";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-// Privacy-friendly embed (youtube-nocookie) to match the site's consent model.
-// Only displayed when user has accepted cookies
+// DSGVO: Kein iframe im HTML. Das Video (youtube-nocookie) wird erst nach Cookie-Einwilligung
+// per Script eingefügt und bei Widerruf wieder entfernt – vorher keine Verbindung zu YouTube/Google.
 const videoId = "nFUmzddT7Bo";
-const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
 ---
 
-<section class="hso-section brand-video" data-video-container>
+<section class="hso-section brand-video" data-video-container data-video-id={videoId} data-video-title={t("brand.videoTitle")}>
   <h2>{t("brand.videoHeading")}</h2>
 
-  <!-- Placeholder shown when cookies not accepted -->
-  <div class="brand-video__placeholder">
+  <!-- Hinweis, solange keine Einwilligung vorliegt -->
+  <div class="brand-video__placeholder" data-video-placeholder>
     <div class="brand-video__message">
-      <p>🎬 Dieses Video wird nur angezeigt, wenn du Cookies akzeptiert hast.</p>
-      <p class="brand-video__privacy">Durch das Abspielen akzeptierst du die YouTube-Datenschutzerklärung.</p>
+      <p>{t("brand.videoConsent")}</p>
+      <button type="button" class="hso-btn hso-btn--tertiary" data-video-consent>{t("brand.videoConsentCta")}</button>
+      <a class="brand-video__privacy" href={getLocalizedPath("/datenschutz", lang)}>{t("brand.videoPrivacyLink")}</a>
     </div>
   </div>
 
-  <!-- Video shown when cookies accepted -->
-  <div class="brand-video__frame">
-    <iframe
-      src={embedUrl}
-      title={t("brand.videoTitle")}
-      loading="lazy"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen
-    ></iframe>
-  </div>
+  <!-- Hierhin wird das iframe erst nach Einwilligung eingefügt -->
+  <div class="brand-video__frame" data-video-frame hidden></div>
 </section>
 
 <style>
@@ -64,7 +55,7 @@ const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
     padding: 40px;
   }
 
-  .brand-video[data-consent="rejected"] .brand-video__placeholder {
+  .brand-video__placeholder:not([hidden]) {
     display: flex;
   }
 
@@ -73,15 +64,23 @@ const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
     color: rgba(255, 255, 255, 0.9);
   }
 
+  .brand-video__message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-width: 560px;
+  }
   .brand-video__message p {
-    margin: 8px 0;
+    margin: 0;
     font-size: 1rem;
   }
 
   .brand-video__privacy {
     font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.75);
-    margin-top: 16px;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   /* Video container */
@@ -94,11 +93,11 @@ const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
     box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
   }
 
-  .brand-video[data-consent="rejected"] .brand-video__frame {
+  .brand-video__frame[hidden] {
     display: none;
   }
 
-  .brand-video__frame iframe {
+  .brand-video__frame :global(iframe) {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -109,27 +108,42 @@ const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
 </style>
 
 <script>
-  function initBrandVideo() {
-    const container = document.querySelector('[data-video-container]');
-    if (!container) return;
+  const container = document.querySelector<HTMLElement>("[data-video-container]");
+  const placeholder = container?.querySelector<HTMLElement>("[data-video-placeholder]");
+  const frame = container?.querySelector<HTMLElement>("[data-video-frame]");
 
-    function updateVideoConsent() {
-      try {
-        const consent = localStorage.getItem("cookie-consent");
-        if (consent === "accepted") {
-          container.removeAttribute("data-consent");
-        } else {
-          container.setAttribute("data-consent", "rejected");
-        }
-      } catch (e) {}
+  const hasConsent = () => {
+    try {
+      return localStorage.getItem("cookie-consent") === "accepted";
+    } catch {
+      return false;
     }
+  };
 
-    // Update on load
-    updateVideoConsent();
+  const sync = () => {
+    if (!container || !placeholder || !frame) return;
+    const iframe = frame.querySelector("iframe");
+    if (hasConsent() && !iframe) {
+      const el = document.createElement("iframe");
+      el.src = `https://www.youtube-nocookie.com/embed/${container.dataset.videoId}?rel=0`;
+      el.title = container.dataset.videoTitle || "YouTube";
+      el.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      el.referrerPolicy = "strict-origin-when-cross-origin";
+      el.allowFullscreen = true;
+      frame.append(el);
+      frame.hidden = false;
+      placeholder.hidden = true;
+    } else if (!hasConsent() && iframe) {
+      // Einwilligung widerrufen: Video sofort entfernen
+      iframe.remove();
+      frame.hidden = true;
+      placeholder.hidden = false;
+    }
+  };
 
-    // Update when consent changes
-    window.addEventListener("cookie-consent-updated", updateVideoConsent);
-  }
-
-  initBrandVideo();
+  container?.querySelector("[data-video-consent]")?.addEventListener("click", () => {
+    window.dispatchEvent(new Event("cookie-consent:open"));
+  });
+  window.addEventListener("cookie-consent-updated", sync);
+  sync();
 </script>
