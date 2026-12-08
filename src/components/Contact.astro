@@ -9,7 +9,10 @@ const t = useTranslations(lang);
 <section id="contact" class="hso-section hso-contact">
   <h2>{t("contact.title")}</h2>
   <p>{t("contact.subtitle")}</p>
-  <Button href="https://www.bhs-tabletop.com/de-de/kontakt/#/" target="_blank" rel="noopener noreferrer" minWidth={240}>{t("contact.cta")}</Button>
+  <div class="hso-contact__actions">
+    <Button href="https://www.bhs-tabletop.com/de-de/kontakt/#/" target="_blank" rel="noopener noreferrer" minWidth={240}>{t("contact.cta")}</Button>
+    <Button href="https://www.bhs-tabletop.com/de-de/kontakt-beratung/ansprechpartner/#/" target="_blank" rel="noopener noreferrer" minWidth={240}>{t("contact.ctaPartner")}</Button>
+  </div>
 </section>
 
 <style>
@@ -25,6 +28,12 @@ const t = useTranslations(lang);
     line-height: var(--type-display-lh);
     color: var(--hso-white);
     margin: 0;
+  }
+  .hso-contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
   }
   .hso-contact p {
     max-width: 500px;

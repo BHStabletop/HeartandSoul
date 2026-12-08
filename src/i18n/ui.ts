@@ -79,6 +79,7 @@ export const ui = {
       "Du planst ein neues Konzept oder brauchst schnell Nachschub? Viele Teile sind lagerhaltig. Schreib uns.",
     "contact.email": "hallo@heartandsoul.example",
     "contact.cta": "Kontakt aufnehmen",
+    "contact.ctaPartner": "Ansprechpartner finden",
 
     "footer.instagramHandle": "heartandsoul.tableware",
     "footer.instagramCta": "Folge uns auf Instagram",
@@ -197,6 +198,7 @@ export const ui = {
       "Planning a new concept or need a quick restock? Many pieces are in stock. Write to us.",
     "contact.email": "hallo@heartandsoul.example",
     "contact.cta": "Get in touch",
+    "contact.ctaPartner": "Find a contact person",
 
     "footer.instagramHandle": "heartandsoul.tableware",
     "footer.instagramCta": "Follow us on Instagram",
